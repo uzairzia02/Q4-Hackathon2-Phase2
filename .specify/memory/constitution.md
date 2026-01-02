@@ -1,55 +1,55 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0 (Initial version for hackathon-todo project)
+- List of modified principles:
+  - Principle 1: [PRINCIPLE_1_NAME] → "Virtual Environment Mandatory"
+  - Principle 2: [PRINCIPLE_2_NAME] → "JWT Authentication Enforcement"
+  - Principle 3: [PRINCIPLE_3_NAME] → "User Isolation Requirement"
+  - Principle 4: [PRINCIPLE_4_NAME] → "Spec-Driven Development"
+  - Principle 5: [PRINCIPLE_5_NAME] → "Monorepo Structure Compliance"
+  - Principle 6: [PRINCIPLE_6_NAME] → "Type Safety Enforcement"
+- Added sections: Technology Stack Requirements, Development Workflow Standards
+- Removed sections: None
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md - "Constitution Check" section aligns with new principles
+  - ✅ .specify/templates/spec-template.md - No specific constitution references to update
+  - ✅ .specify/templates/tasks-template.md - No specific constitution references to update
+- Follow-up TODOs:
+  - TODO(RATIFICATION_DATE): Original adoption date unknown, using placeholder
+-->
+
+# hackathon-todo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Virtual Environment Mandatory
+Every Python file execution MUST create/activate venv first to ensure consistent dependencies and avoid conflicts.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### JWT Authentication Enforcement
+All API endpoints require valid JWT token in Authorization header. Backend verifies JWT tokens and extracts user identity for every request.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### User Isolation Requirement
+Every query must be filtered by user_id. Users can only access/modify their own tasks. Backend enforces ownership on every operation.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Spec-Driven Development
+Always reference @specs/ before implementation. Specs are source of truth. Code changes require spec updates.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Monorepo Structure Compliance
+Do not deviate from hackathon-todo/ organization. Follow the defined directory structure with specs/, frontend/, and backend/ folders.
 
-### [PRINCIPLE_6_NAME]
+### Type Safety Enforcement
+TypeScript on frontend, type hints on backend. No direct API calls from frontend - use centralized /lib/api.ts client only.
 
+## Technology Stack Requirements
 
-[PRINCIPLE__DESCRIPTION]
+Frontend: Next.js 16.0.10, TypeScript, Tailwind CSS. Backend: FastAPI, SQLModel, Neon PostgreSQL. Authentication: Better Auth with JWT tokens.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Always check @specs/features/[feature].md first. Backend implementation follows @backend/CLAUDE.md context. Frontend implementation follows @frontend/CLAUDE.md context. Use virtual environment for all Python execution.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution applies to all Phase II development. Updates require: 1) Specification file modification, 2) CLAUDE.md file update, 3) Documentation of breaking changes, 4) Git commit referencing spec change. Constitution supersedes all other practices.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-01 | **Last Amended**: 2025-12-31
